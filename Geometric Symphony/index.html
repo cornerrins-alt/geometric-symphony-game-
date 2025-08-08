@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometric Symphony</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        canvas {
+            background-color: #0a0a0a;
+            border: 2px solid #fff;
+            display: none; /* Hide canvas initially */
+        }
+        #start-screen {
+            text-align: center;
+        }
+        #start-button {
+            padding: 10px 20px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        #game-info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 24px;
+            text-shadow: 1px 1px 2px black;
+        }
+        #player-hp {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        #controls {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background-color: rgba(0,0,0,0.5);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        #invincibility-status {
+            position: absolute;
+            top: 50px;
+            left: 10px;
+            color: yellow;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="start-screen">
+        <h1>Geometric Symphony</h1>
+        <button id="start-button">Start Game</button>
+    </div>
+    
+    <canvas id="game-canvas"></canvas>
+    <div id="game-info" class="hidden">
+        Phase: <span id="current-phase">1</span><br>
+        Boss <span id="boss-hp">HP: 100%</span><br>
+        <span id="mirror-boss-hp"></span>
+    </div>
+    <div id="player-hp" class="hidden"></div>
+    <div id="invincibility-status" class="hidden">Invincibility ON!</div>
+    
+    <div id="controls" class="hidden">
+        <h3>Sound Controls</h3>
+        <div>
+            Music Volume:
+            <input type="range" id="music-volume" min="0" max="1" step="0.1" value="0.2">
+        </div>
+        <div>
+            SFX Volume:
+            <input type="range" id="sfx-volume" min="0" max="1" step="0.1" value="0.5">
+        </div>
+    </div>
+
+    <audio id="bg-music" src="sound/Boss_Time.mp3" loop></audio>
+    <audio id="hurt-sfx" src="sound/hurt.mp3"></audio>
+    <audio id="rage-sfx" src="sound/rage.mp3"></audio>
+    <audio id="flash-sfx" src="sound/flash.mp3"></audio>
+    <audio id="meme-music" src="sound/shooting_stars.mp3" loop></audio>
+    <audio id="meme-bullet-sfx" src="sound/wow_sfx.mp3"></audio>
+    <audio id="meme-hit-sfx" src="sound/oof_sfx.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

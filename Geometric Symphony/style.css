@@ -1,0 +1,55 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #0d0d1a;
+    color: #e0e0ff;
+    font-family: 'Arial', sans-serif;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none; /* ลบ border ออก */
+    box-shadow: none; /* ลบ box-shadow ออก */
+}
+
+#game-canvas {
+    background-color: #000000;
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+#status-panel {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 10px;
+    border: 1px solid #66ffff;
+    z-index: 10;
+}
+
+#status-panel h2, #status-panel h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+#invincibility-status {
+    color: #ff0000;
+    font-weight: bold;
+    font-size: 24px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.hidden {
+    display: none;
+}
